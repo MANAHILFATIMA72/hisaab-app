@@ -33,6 +33,7 @@ export type Settings = {
   zakatGoldPrice: string;
   zakatSilverPrice: string;
   launches: number; // app opens after onboarding, for the ad on every few launches
+  feedbackAsked: boolean; // Home feedback card dismissed or used
 };
 
 const DEFAULTS: Settings = {
@@ -58,6 +59,7 @@ const DEFAULTS: Settings = {
   zakatGoldPrice: '',
   zakatSilverPrice: '',
   launches: 0,
+  feedbackAsked: false,
 };
 
 function parse(raw: Record<string, string>): Settings {

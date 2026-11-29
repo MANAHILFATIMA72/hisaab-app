@@ -74,6 +74,9 @@ export const en = {
   },
 
   home: {
+    feedbackTitle: 'How is Hisaab working for you?',
+    feedbackText: 'Tell us what you like, what is missing or what went wrong. We read every message and fix things in the next update.',
+    feedbackButton: 'Send feedback',
     totalBalance: 'Total balance',
     safeToSpend: 'Safe to spend today',
     safeToSpendHint: '{perDay} per day for {days} days',

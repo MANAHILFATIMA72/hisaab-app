@@ -4,7 +4,8 @@ import { router, Stack } from 'expo-router';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Alert, Linking, Modal, Platform, View } from 'react-native';
 
-import { PRIVACY_URL, SUPPORT_EMAIL } from '@/constants/app';
+import { PRIVACY_URL } from '@/constants/app';
+import { openFeedback } from '@/services/feedback';
 import { Spacing } from '@/constants/theme';
 import { seedForProfile, wipeAll } from '@/db/repo';
 import { makeT, type Lang } from '@/i18n';
@@ -272,20 +273,8 @@ export default function SettingsScreen() {
 
       <SectionTitle>{t('settings.support')}</SectionTitle>
       <Card>
-        {SUPPORT_EMAIL ? (
-          <>
-            <ListRow
-              title={t('settings.feedback')}
-              icon="chatbubble-ellipses-outline"
-              onPress={() =>
-                Linking.openURL(
-                  `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Hisaab feedback (v${Constants.expoConfig?.version ?? ''})`)}`,
-                )
-              }
-            />
-            <Divider />
-          </>
-        ) : null}
+        <ListRow title={t('settings.feedback')} icon="chatbubble-ellipses-outline" onPress={() => openFeedback()} />
+        <Divider />
         {ads.privacyOptions ? (
           <>
             <ListRow title={t('settings.adPrivacy')} icon="megaphone-outline" onPress={() => showAdPrivacyOptions()} />

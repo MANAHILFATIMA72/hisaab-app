@@ -76,6 +76,9 @@ export const ur: Dictionary = {
   },
 
   home: {
+    feedbackTitle: 'حساب آپ کو کیسا لگا؟',
+    feedbackText: 'بتائیں کیا اچھا لگا، کیا کمی ہے یا کیا خراب ہوا۔ ہم ہر پیغام پڑھتے ہیں اور اگلی اپ ڈیٹ میں ٹھیک کرتے ہیں۔',
+    feedbackButton: 'رائے دیں',
     totalBalance: 'کل رقم',
     safeToSpend: 'آج آپ اتنا خرچ کر سکتے ہیں',
     safeToSpendHint: '{days} دن کے لیے روزانہ {perDay}',
