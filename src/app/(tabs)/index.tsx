@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Spacing } from '@/constants/theme';
@@ -19,6 +20,7 @@ import { previousPeriod, today } from '@/lib/dates';
 import { myTotals } from '@/lib/groups';
 import { upcomingBillsTotal, upcomingTotal } from '@/lib/recurring';
 import { totals as udhaarTotals, withBalances } from '@/lib/udhaar';
+import { openFeedback } from '@/services/feedback';
 import { useApp, useLoad } from '@/state/app';
 import { categoryMap } from '@/state/labels';
 import {
@@ -39,6 +41,9 @@ import { AdBanner, PageEndAd } from '@/ui/ad-banner';
 
 export default function Home() {
   const { t, colors, money, period, settings, setSetting, isRTL } = useApp();
+  // The quick actions already have "Add expense", so the round + button appears only after
+  // scrolling past them. At rest it used to cover the Savings figure.
+  const [showFab, setShowFab] = useState(false);
 
   const data = useLoad(
     async (db) => {
@@ -99,7 +104,7 @@ export default function Home() {
   return (
     <View style={{ flex: 1 }}>
       <View style={{ flex: 1 }}>
-        <Screen>
+        <Screen onScrollY={(y) => setShowFab((v) => (v ? y > 120 : y > 160))}>
           <Card style={{ backgroundColor: colors.primary, borderColor: colors.primary }}>
             <Row style={{ justifyContent: 'space-between' }}>
               <Text color={colors.onPrimary}>{t('home.totalBalance')}</Text>
@@ -226,6 +231,29 @@ export default function Home() {
             </Card>
           )}
 
+          {!settings.feedbackAsked && settings.launches >= 3 && (
+            <Card>
+              <Row style={{ justifyContent: 'space-between' }}>
+                <Text variant="label">{t('home.feedbackTitle')}</Text>
+                <Pressable
+                  hitSlop={12}
+                  accessibilityLabel={t('common.close')}
+                  onPress={() => setSetting('feedbackAsked', true)}>
+                  <Ionicons name="close" size={20} color={colors.textSecondary} />
+                </Pressable>
+              </Row>
+              <Text muted>{t('home.feedbackText')}</Text>
+              <Button
+                kind="secondary"
+                title={t('home.feedbackButton')}
+                onPress={() => {
+                  setSetting('feedbackAsked', true);
+                  openFeedback();
+                }}
+              />
+            </Card>
+          )}
+
           <SectionTitle
             action={
               <Pressable onPress={() => router.push('/history')}>
@@ -250,7 +278,7 @@ export default function Home() {
           </Card>
           <PageEndAd />
         </Screen>
-        <Fab label={t('tx.add')} onPress={() => router.push('/tx/new')} />
+        {showFab && <Fab label={t('tx.add')} onPress={() => router.push('/tx/new')} />}
       </View>
       <AdBanner collapsible />
     </View>

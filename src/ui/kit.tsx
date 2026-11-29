@@ -76,12 +76,14 @@ export function Screen({
   padded = true,
   style,
   footer,
+  onScrollY,
 }: {
   children: ReactNode;
   scroll?: boolean;
   padded?: boolean;
   style?: StyleProp<ViewStyle>;
   footer?: ReactNode;
+  onScrollY?: (y: number) => void;
 }) {
   const { colors, isRTL } = useApp();
   const content = [styles.content, padded && { padding: Spacing.three }, style];
@@ -90,7 +92,11 @@ export function Screen({
       edges={['bottom', 'left', 'right']}
       style={{ flex: 1, backgroundColor: colors.background, direction: isRTL ? 'rtl' : 'ltr' }}>
       {scroll ? (
-        <ScrollView contentContainerStyle={[content, { paddingBottom: 120 }]} keyboardShouldPersistTaps="handled">
+        <ScrollView
+          contentContainerStyle={[content, { paddingBottom: 120 }]}
+          keyboardShouldPersistTaps="handled"
+          scrollEventThrottle={onScrollY ? 32 : undefined}
+          onScroll={onScrollY ? (e) => onScrollY(e.nativeEvent.contentOffset.y) : undefined}>
           {children}
         </ScrollView>
       ) : (
